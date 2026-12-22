@@ -27,6 +27,21 @@ Prediction error 0.3 s ahead, on test flights the model never saw (RMS distance 
 - Beyond about 1.5 s nobody can predict a manoeuvring aircraft well, so the head steers 0.1 s ahead and the path is shown
   1 s ahead. Full tables: `models/extreme_model/horizon_table_extreme.md`.
 
+### Test screenshots: straight vs extreme flights, and Act 3
+
+**[docs/STRAIGHT_VS_EXTREME.md](docs/STRAIGHT_VS_EXTREME.md)** has live screenshots (Compare view, Trails view, RViz,
+control panel) and the program outputs for:
+- a straight, smooth flight, where Kalman wins slightly because the motion is linear and its model is exactly right;
+- an extreme flight, where the AI wins clearly because turns make the motion nonlinear;
+- Act 3, flown live: straight first, then hard turns.
+
+| | straight (linear) | extreme (nonlinear) |
+|---|---|---|
+| live, 0.1 s ahead | Kalman 6.4 m vs AI 7.0 m (both 100%) | AI 12.5 m / 94% vs Kalman 29.2 m / 31% |
+| Act 3, flown live | Kalman 5.9 m vs AI 7.3 m (both 100%) | AI 13.5 m / 88% vs Kalman 38.6 m / 38% |
+
+![extreme flight, trails view](docs/screenshots/extreme/trails.png)
+
 ## How the AI works
 
 - **Input:** the last 30 radar points (3 s at 10 Hz). Per point: its position relative to the newest point (÷ 100 m) and
@@ -34,7 +49,8 @@ Prediction error 0.3 s ahead, on test flights the model never saw (RMS distance 
 - **Network:** a 2-layer GRU (128 units) reads the points one by one, keeping a memory of the motion. Its update gate
   decides how much of the old memory to keep, its reset gate how much of the past to use for the new input. One linear
   layer turns the final memory into 150 numbers: the displacement to the position 0.1, 0.2, … 5.0 s ahead (50 × x, y, z).
-  170,646 parameters.
+  170,646 parameters. **Why a GRU, what its gates do, and how it differs from the Kalman filter:
+  [docs/WHY_GRU.md](docs/WHY_GRU.md).**
 - **Training:** 2,000 simulated flights (normal, extreme and near), 10 m radar noise added on the fly, mean squared error
   with the short horizons (≤ 0.5 s, the ones the head steers with) weighted 3×, Adam, early stopping on 50 validation
   flights (best epoch 7 of 13). Trained on Google Colab (T4 GPU).
@@ -68,8 +84,8 @@ Space while Gazebo has the focus, it pauses the simulation.
 
 **Running safely:**
 - A demo will not start while another Gazebo or ROS launch is running; it tells you what is running and changes nothing.
-- Each demo runs in its own process group. Ctrl+C (or closing the terminal) stops exactly the programs that demo started,
-  within about 10 seconds, and nothing else on the computer.
+- Each demo runs in its own session (`setsid`). Ctrl+C (or closing the terminal) stops exactly the programs that demo
+  started, including the Gazebo server, within about 10 seconds, and nothing else on the computer.
 - Models are loaded with PyTorch's `weights_only=True`, so a model file cannot run code.
 - Everything is simulated: nothing drives real hardware. Logs go to `logs/`; the live windows also save stills to
   `~/demo_shots/` and the pointing numbers to `~/demo_numbers.csv`.
@@ -117,6 +133,7 @@ Every file stores the best epoch of its run (lowest validation error). See `mode
 | `Robotics/flights/trajectories/test/` | the 180 test flights (normal, extreme, near) | Rafay (normal), Jasim (extreme, near) |
 | `Robotics/sprint1_demo/`, `Robotics/ros2_ws/src/pan_tilt_bringup/` | Gazebo world, stand-in nodes and test chain | Abdullah Arif |
 | `Robotics/scripts/make_extreme_flights.py`, `score_predictors.py`, `head_sim.py` | extreme flights, offline scoring, head simulation | Jasim |
+| `docs/` | test screenshots and outputs, straight vs extreme explanation, why a GRU | Jasim |
 | `Robotics/scripts/run_*.sh`, `safe_launch.sh`, `setup.sh`, `demo.sh` | run scripts (adapted for this repository) | Jasim, Abdullah Arif |
 
 The full team project (with Mahmoud's PID controller and the team's results and slides) lives in the team's own repository.

@@ -1,0 +1,14 @@
+Live run: bash demo.sh act3 (manual flight, flown with the control panel's buttons), 22 Dec 2026
+COMPARE lines = accuracy (% within 20 m) and RMS error of predictions 0.1 s ahead, since the start
+--- Act 3, phase 1: straight and level
+COMPARE raw radar 77% 16.7 m | AI 100% 7.3 m | Kalman 100% 5.9 m
+COMPARE raw radar 75% 17.0 m | AI 100% 8.0 m | Kalman 90% 13.5 m <- 20 s later: the panel's edge-of-area safety has just started an automatic 20 deg/s turn back (aircraft ~5 km out)
+NOW  0.201 deg | AHEAD (AI, 1 s)  0.369 deg
+NOW  0.069 deg | AHEAD (AI, 1 s)  0.370 deg
+NOW  0.253 deg | AHEAD (AI, 1 s)  0.344 deg
+--- Act 3, phase 2: hard turns (20 deg/s), climbs and dives every ~3 s
+COMPARE raw radar 73% 17.6 m | AI 88% 13.3 m | Kalman 40% 37.2 m
+COMPARE raw radar 73% 17.6 m | AI 88% 13.5 m | Kalman 38% 38.6 m
+NOW  0.153 deg | AHEAD (AI, 1 s)  0.730 deg
+NOW  0.224 deg | AHEAD (AI, 1 s)  0.185 deg
+NOW  0.215 deg | AHEAD (AI, 1 s)  0.503 deg

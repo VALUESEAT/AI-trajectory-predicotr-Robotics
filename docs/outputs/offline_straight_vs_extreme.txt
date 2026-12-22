@@ -1,0 +1,32 @@
+=== straight, 0.3 s ahead
+15 flights (straight) x 3 noise seeds, noise 10.0 m, predictions 0.3 s ahead, first 3 s skipped
+                        RMS error  95% within    worst  accuracy (<= 20 m)
+raw radar (now)            17.3 m      27.9 m     43 m              73.2 %
+no prediction              49.0 m      71.0 m    102 m               1.1 %
+AI                          8.6 m      14.0 m     37 m              99.8 %
+Kalman                      7.0 m      11.4 m     20 m             100.0 %
+AI + Kalman average         7.6 m      12.3 m     25 m             100.0 %
+=== straight, 1.0 s ahead
+15 flights (straight) x 3 noise seeds, noise 10.0 m, predictions 1.0 s ahead, first 3 s skipped
+                        RMS error  95% within    worst  accuracy (<= 20 m)
+raw radar (now)            17.3 m      27.9 m     43 m              73.2 %
+no prediction             153.7 m     215.3 m    251 m               0.0 %
+AI                         13.2 m      21.6 m     77 m              92.1 %
+Kalman                      9.7 m      15.7 m     27 m              99.7 %
+AI + Kalman average        10.9 m      17.7 m     46 m              98.0 %
+=== extreme, 0.3 s ahead
+15 flights (extreme) x 3 noise seeds, noise 10.0 m, predictions 0.3 s ahead, first 3 s skipped
+                        RMS error  95% within    worst  accuracy (<= 20 m)
+raw radar (now)            17.3 m      27.7 m     43 m              73.2 %
+no prediction              64.0 m      85.7 m    115 m               0.1 %
+AI                         17.9 m      29.1 m     56 m              71.4 %
+Kalman                     48.0 m      77.4 m    109 m               8.1 %
+AI + Kalman average        29.3 m      46.0 m     72 m              26.8 %
+=== extreme, 1.0 s ahead
+15 flights (extreme) x 3 noise seeds, noise 10.0 m, predictions 1.0 s ahead, first 3 s skipped
+                        RMS error  95% within    worst  accuracy (<= 20 m)
+raw radar (now)            17.3 m      27.7 m     43 m              73.2 %
+no prediction             205.7 m     261.5 m    305 m               0.0 %
+AI                         49.6 m      81.3 m    168 m               8.0 %
+Kalman                    102.6 m     166.1 m    228 m               1.1 %
+AI + Kalman average        68.2 m     106.6 m    165 m               2.5 %

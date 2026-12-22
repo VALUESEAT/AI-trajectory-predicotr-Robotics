@@ -1,0 +1,10 @@
+Live run: bash Robotics/scripts/run_compare.sh straight_001 ai   (22 Dec 2026, WSL2, Gazebo at ~23% real time)
+COMPARE lines = accuracy (% within 20 m) and RMS error of predictions 0.1 s ahead, since the start
+COMPARE raw radar 73% 17.7 m | AI 100% 7.0 m | Kalman 100% 6.4 m
+COMPARE raw radar 72% 17.8 m | AI 100% 7.0 m | Kalman 100% 6.5 m
+COMPARE raw radar 72% 17.7 m | AI 100% 7.0 m | Kalman 100% 6.4 m
+NOW  0.013 deg | AHEAD (AI, 1 s)  0.073 deg
+NOW  0.014 deg | AHEAD (AI, 1 s)  0.004 deg
+NOW  0.050 deg | AHEAD (AI, 1 s)  0.040 deg
+NOW  0.009 deg | AHEAD (AI, 1 s)  0.050 deg
+NOW  0.017 deg | AHEAD (AI, 1 s)  0.012 deg
