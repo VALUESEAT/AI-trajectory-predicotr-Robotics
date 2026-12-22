@@ -57,7 +57,16 @@ Under WSLg, Gazebo sometimes draws only the head's grey base (foreground) and no
 correctly. Compare view and Trails view (the scores and error curves) for every run:
 [docs/STRAIGHT_VS_EXTREME.md](docs/STRAIGHT_VS_EXTREME.md).
 
-![extreme flight, trails view](docs/screenshots/extreme/trails.png)
+<table>
+<tr>
+<td width="68%"><img src="docs/screenshots/extreme/trails.png" alt="extreme flight: no predictor, Kalman and AI side by side"></td>
+<td width="32%"><img src="Robotics/ros2_ws/src/predictors/docs/screenshots/1_gazebo_third_person.png" alt="Gazebo: the pan-tilt head tracking the aircraft"></td>
+</tr>
+<tr>
+<td>Extreme flight: no predictor, Kalman filter and AI (GRU) on the same radar points</td>
+<td>Gazebo: the pan-tilt head pointing at the aircraft (top centre)</td>
+</tr>
+</table>
 
 ## How the AI works
 
