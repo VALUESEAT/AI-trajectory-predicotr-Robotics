@@ -1,10 +1,10 @@
 # AI trajectory predictor for a pan-tilt aircraft tracker (GRU, ROS 2)
 
-My part of the AIE401 Introduction to Robotics team project: a simulated pan-tilt head (ROS 2 Jazzy, Gazebo Harmonic,
+ this was a team work project made by our Dear professor AMR ABDELBARI, the point of this project was to create a robot simulation with head tilting and fast tracking method that translates and stores the a flight path into a hidden state memory to use an (GRU) Gated Recurrent Unit/ a Recurrent Neural Network that works in sequence of numbers and stores the long term info in a update agte and when it ecievs a New Input it sores it in a Rest Gate ,and to create an AI flight path predictor based from the Noise data and surrounding echo's that is reflectd from the Air craft using the FM radio signals instead of just tracking the plane because that is how normal sensors and cameras work so we wanted our model to be precise the a simulation work was on (ROS 2 Jazzy, Gazebo Harmonic,
 RViz) that keeps pointing at a flying aircraft. The radar gives a noisy position (about 10 m off) only every 0.1 s and the
 head needs time to turn, so aiming at the last radar point always leaves the head behind. **I built the AI predictor**: a
 GRU neural network that reads the last 3 s of noisy radar points and predicts the aircraft's path up to 5 s ahead. The head
-steers with the prediction instead of the old position.
+steers with the prediction instead of the old position, and in this project we had a very Good points to defend our AI model and why its better than a baseline official open source model called klaman filter in extreme flight path monoverses( sharp turn , unexpected velocity, climd , Dive ) the simple answer to deffend our Ai model is that kalman filter results will give you a 100% accuracy due to linear imperfect sequence of numbers, since its in a smoooth normal flight path kalman filter was build for these kind of sequences + kalman usses hidden state but the Linear realtaions holds it back , or model has worked and gave honest scores on extreme paths and that represent Non Linearity soulitons , GRU is perfect whn its dealing with high complex Non linear problems , and ths is why it was perfect at predciting the flight patterns in Extreme trajectoires 
 
 This repository holds my code, **every trained model (all the best weights)**, the training code and Colab notebooks,
 and the parts of my teammates' work that the demo needs to run (credited below, used with their work unchanged apart
