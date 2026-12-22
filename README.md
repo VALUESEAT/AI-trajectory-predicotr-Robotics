@@ -40,6 +40,23 @@ control panel) and the program outputs for:
 | live, 0.1 s ahead | Kalman 6.4 m vs AI 7.0 m (both 100%) | AI 12.5 m / 94% vs Kalman 29.2 m / 31% |
 | Act 3, flown live | Kalman 5.9 m vs AI 7.3 m (both 100%) | AI 13.5 m / 88% vs Kalman 38.6 m / 38% |
 
+#### Screenshots: RViz and Gazebo
+
+RViz shows the whole scene: aircraft, trail, line of sight from the head, labels, the error now (NOW) and 1 s ahead
+(AHEAD), and the "Head view" crosshair panel. Gazebo shows the camera behind the pan-tilt head, with the aircraft as a
+small dot in the sky.
+
+| | RViz | Gazebo |
+|---|---|---|
+| straight flight | ![straight rviz](docs/screenshots/straight/rviz.png) | ![straight gazebo](docs/screenshots/straight/gazebo.png) |
+| extreme flight | ![extreme rviz](docs/screenshots/extreme/rviz.png) | ![extreme gazebo](docs/screenshots/extreme/gazebo.png) |
+| Act 3, straight | ![act3 straight rviz](docs/screenshots/act3/straight_rviz.png) | ![act3 straight gazebo](docs/screenshots/act3/straight_gazebo.png) |
+| Act 3, hard turns | ![act3 extreme rviz](docs/screenshots/act3/extreme_rviz.png) | ![act3 extreme gazebo](docs/screenshots/act3/extreme_gazebo.png) |
+
+Under WSLg, Gazebo sometimes draws only the head's grey base (foreground) and not its moving parts; RViz shows the head
+correctly. Compare view and Trails view (the scores and error curves) for every run:
+[docs/STRAIGHT_VS_EXTREME.md](docs/STRAIGHT_VS_EXTREME.md).
+
 ![extreme flight, trails view](docs/screenshots/extreme/trails.png)
 
 ## How the AI works

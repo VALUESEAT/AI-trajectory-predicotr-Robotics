@@ -35,7 +35,9 @@ of the aircraft.
 In the Trails view both forecasts (dashed lines) lie along the red real path. The orange and green error curves at the
 bottom sit on top of each other, and both are far below the grey raw radar.
 
-![straight rviz](screenshots/straight/rviz.png)
+| RViz | Gazebo |
+|---|---|
+| ![straight rviz](screenshots/straight/rviz.png) | ![straight gazebo](screenshots/straight/gazebo.png) |
 
 ### Offline, all 15 straight test flights (`docs/outputs/offline_straight_vs_extreme.txt`)
 
@@ -88,7 +90,9 @@ The Trails view shows the difference best:
 - **Error curves (bottom):** Kalman's orange curve climbs to 40–48 m in each manoeuvre, while the AI stays mostly under
   the 20 m line.
 
-![extreme rviz](screenshots/extreme/rviz.png)
+| RViz | Gazebo |
+|---|---|
+| ![extreme rviz](screenshots/extreme/rviz.png) | ![extreme gazebo](screenshots/extreme/gazebo.png) |
 
 ### Offline, 15 extreme test flights
 
@@ -149,7 +153,9 @@ still points straight on, while the AI's forecast already bends down with the ai
 |---|---|
 | ![act3 straight compare](screenshots/act3/straight_compare.png) | ![act3 straight trails](screenshots/act3/straight_trails.png) |
 
-![act3 panel straight](screenshots/act3/straight_panel.png)
+| RViz | control panel |
+|---|---|
+| ![act3 straight rviz](screenshots/act3/straight_rviz.png) | ![act3 panel straight](screenshots/act3/straight_panel.png) |
 
 ### Phase 2: hard manoeuvres (up to 10.6 g)
 
