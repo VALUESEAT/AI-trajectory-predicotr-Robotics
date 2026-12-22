@@ -1,0 +1,13 @@
+# colcon build output
+Robotics/ros2_ws/build/
+Robotics/ros2_ws/install/
+Robotics/ros2_ws/log/
+# demo logs
+logs/
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+# large generated training flights (make them with make_flights.py --batch / make_extreme_flights.py --train)
+Robotics/flights/trajectories/train/*/
+Robotics/flights/trajectories/train/traj_*.csv

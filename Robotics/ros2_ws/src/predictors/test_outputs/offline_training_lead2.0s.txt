@@ -1,0 +1,18 @@
+lead 2.0 s | train 450 flights (763400 windows) | val 50 flights | device cuda
+epoch 01 train_loss 0.11266 | val 39.98 m, 0.1570 deg | 7s
+epoch 02 train_loss 0.03536 | val 32.83 m, 0.1234 deg | 4s
+epoch 03 train_loss 0.02210 | val 30.30 m, 0.1149 deg | 7s
+epoch 04 train_loss 0.02162 | val 29.68 m, 0.1129 deg | 7s
+epoch 05 train_loss 0.02137 | val 29.24 m, 0.1114 deg | 8s
+epoch 06 train_loss 0.02118 | val 29.00 m, 0.1108 deg | 6s
+epoch 07 train_loss 0.02102 | val 28.84 m, 0.1106 deg | 7s
+epoch 08 train_loss 0.02088 | val 28.46 m, 0.1093 deg | 7s
+epoch 09 train_loss 0.02074 | val 27.92 m, 0.1072 deg | 7s
+epoch 10 train_loss 0.02060 | val 27.66 m, 0.1063 deg | 5s
+epoch 11 train_loss 0.02048 | val 27.48 m, 0.1056 deg | 7s
+epoch 12 train_loss 0.02037 | val 27.33 m, 0.1052 deg | 7s
+epoch 13 train_loss 0.02027 | val 27.18 m, 0.1046 deg | 7s
+epoch 14 train_loss 0.02017 | val 26.90 m, 0.1035 deg | 6s
+epoch 15 train_loss 0.02007 | val 26.57 m, 0.1020 deg | 4s
+TEST (sigma 10.0 m, lead 2.0 s): {"ai_rmse_m": 26.133, "ai_angle_deg": 0.1038, "hold_rmse_m": 299.7106, "hold_angle_deg": 1.3098, "cv_rmse_m": 121.1036, "cv_angle_deg": 0.5063}
+saved ./ai_lead2.0.pt

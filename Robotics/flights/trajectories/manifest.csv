@@ -1,0 +1,11 @@
+file,type,seed,duration_s,mean_speed_mps,closest_range_m,min_alt_m,max_alt_m
+traj_waypoint_01.csv,waypoint,1,94.2,233.9,11860,6398,6795
+traj_waypoint_02.csv,waypoint,2,129.4,188.6,5659,5747,6494
+traj_straight_01.csv,straight,3,123.5,116.7,8448,4841,4841
+traj_straight_02.csv,straight,4,126.7,159.3,4187,7294,7294
+traj_turn_01.csv,turn,5,298.4,206.6,4623,2798,2798
+traj_turn_02.csv,turn,6,98.1,173.3,9374,6189,6189
+traj_climb_01.csv,climb,7,178.7,149.3,9304,911,2240
+traj_climb_02.csv,climb,8,89.9,173.3,8959,4029,4910
+traj_random_01.csv,random,9,193.1,180.4,5555,6734,7759
+traj_random_02.csv,random,10,144.6,185.2,5270,5405,5958

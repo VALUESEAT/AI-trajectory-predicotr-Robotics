@@ -1,0 +1,17 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    velocity_controller:
+      type: velocity_controllers/JointGroupVelocityController
+
+# Command topic: /velocity_controller/commands (std_msgs/Float64MultiArray)
+# data = [pan_rad_per_s, tilt_rad_per_s], in this joint order.
+velocity_controller:
+  ros__parameters:
+    joints:
+      - pan_joint
+      - tilt_joint

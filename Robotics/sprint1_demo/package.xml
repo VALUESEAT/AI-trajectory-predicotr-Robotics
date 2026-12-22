@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>sprint1_demo</name>
+  <version>0.1.0</version>
+  <description>Sprint 1 robotics demo: Gazebo world with the pan-tilt head and the replayed aircraft.</description>
+  <maintainer email="none@example.com">Abdullah Arif</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>ros_gz_interfaces</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>pan_tilt_description</exec_depend>
+  <exec_depend>aircraft_sim</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

@@ -1,0 +1,173 @@
+<?xml version="1.0"?>
+<!--
+  Pan-tilt head for AIE401 aircraft tracking.
+  Frame convention: ENU (x=East, y=North, z=Up), head at the origin.
+  pan_joint  : continuous about +z, positive = counter-clockwise seen from above.
+  tilt_joint : revolute, positive = pointer rises (axis -y so +x tips toward +z).
+  pointer_link +x is the line of sight; pan=0, tilt=0 points East, level.
+-->
+<robot name="pan_tilt" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="controllers_file" default="$(find pan_tilt_description)/config/pan_tilt_controllers.yaml"/>
+
+  <!-- ===== parameters ===== -->
+  <xacro:property name="PI" value="3.141592653589793"/>
+  <xacro:property name="vel_limit" value="1.0"/>           <!-- rad/s, both joints -->
+  <xacro:property name="effort_limit" value="20.0"/>
+  <xacro:property name="tilt_lower" value="${-5.0 * PI / 180.0}"/>
+  <xacro:property name="tilt_upper" value="${90.0 * PI / 180.0}"/>
+
+  <xacro:property name="base_r" value="0.15"/>
+  <xacro:property name="base_h" value="0.10"/>
+  <xacro:property name="base_m" value="5.0"/>
+  <xacro:property name="mast_r" value="0.05"/>
+  <xacro:property name="mast_h" value="0.20"/>
+  <xacro:property name="mast_m" value="0.5"/>
+  <xacro:property name="hub_r" value="0.05"/>
+  <xacro:property name="ptr_r" value="0.015"/>
+  <xacro:property name="ptr_len" value="0.50"/>
+  <xacro:property name="ptr_m" value="0.3"/>
+
+  <!-- ===== inertia helpers ===== -->
+  <!-- solid cylinder along its local z axis -->
+  <xacro:macro name="cyl_inertia" params="m r h *origin">
+    <inertial>
+      <xacro:insert_block name="origin"/>
+      <mass value="${m}"/>
+      <inertia ixx="${m*(3*r*r+h*h)/12}" ixy="0" ixz="0"
+               iyy="${m*(3*r*r+h*h)/12}" iyz="0"
+               izz="${m*r*r/2}"/>
+    </inertial>
+  </xacro:macro>
+
+  <material name="grey"><color rgba="0.5 0.5 0.5 1"/></material>
+  <material name="blue"><color rgba="0.2 0.3 0.8 1"/></material>
+  <material name="red"><color rgba="0.9 0.1 0.1 1"/></material>
+
+  <!-- ===== links and joints ===== -->
+  <link name="world"/>
+
+  <joint name="world_to_base" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 ${base_h/2}"/>
+      <geometry><cylinder radius="${base_r}" length="${base_h}"/></geometry>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${base_h/2}"/>
+      <geometry><cylinder radius="${base_r}" length="${base_h}"/></geometry>
+    </collision>
+    <xacro:cyl_inertia m="${base_m}" r="${base_r}" h="${base_h}">
+      <origin xyz="0 0 ${base_h/2}"/>
+    </xacro:cyl_inertia>
+  </link>
+
+  <joint name="pan_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="pan_link"/>
+    <origin xyz="0 0 ${base_h}" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="${effort_limit}" velocity="${vel_limit}"/>
+    <dynamics damping="0.1" friction="0.0"/>
+  </joint>
+
+  <link name="pan_link">
+    <visual>
+      <origin xyz="0 0 ${mast_h/2}"/>
+      <geometry><cylinder radius="${mast_r}" length="${mast_h}"/></geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${mast_h/2}"/>
+      <geometry><cylinder radius="${mast_r}" length="${mast_h}"/></geometry>
+    </collision>
+    <xacro:cyl_inertia m="${mast_m}" r="${mast_r}" h="${mast_h}">
+      <origin xyz="0 0 ${mast_h/2}"/>
+    </xacro:cyl_inertia>
+  </link>
+
+  <!-- axis -y: a positive angle rotates +x toward +z, so the pointer rises -->
+  <joint name="tilt_joint" type="revolute">
+    <parent link="pan_link"/>
+    <child link="pointer_link"/>
+    <origin xyz="0 0 ${mast_h + hub_r}" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="${tilt_lower}" upper="${tilt_upper}" effort="${effort_limit}" velocity="${vel_limit}"/>
+    <dynamics damping="0.1" friction="0.0"/>
+  </joint>
+
+  <link name="pointer_link">
+    <!-- hub -->
+    <visual>
+      <geometry><sphere radius="${hub_r}"/></geometry>
+      <material name="grey"/>
+    </visual>
+    <!-- barrel along +x (line of sight) -->
+    <visual>
+      <origin xyz="${ptr_len/2} 0 0" rpy="0 ${PI/2} 0"/>
+      <geometry><cylinder radius="${ptr_r}" length="${ptr_len}"/></geometry>
+      <material name="red"/>
+    </visual>
+    <collision>
+      <origin xyz="${ptr_len/2} 0 0" rpy="0 ${PI/2} 0"/>
+      <geometry><cylinder radius="${ptr_r}" length="${ptr_len}"/></geometry>
+    </collision>
+    <!-- barrel inertia, cylinder axis rotated onto x -->
+    <xacro:cyl_inertia m="${ptr_m}" r="${ptr_r}" h="${ptr_len}">
+      <origin xyz="${ptr_len/2} 0 0" rpy="0 ${PI/2} 0"/>
+    </xacro:cyl_inertia>
+  </link>
+
+  <joint name="pointer_tip_joint" type="fixed">
+    <parent link="pointer_link"/>
+    <child link="pointer_tip"/>
+    <origin xyz="${ptr_len} 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="pointer_tip">
+    <inertial>
+      <mass value="0.001"/>
+      <inertia ixx="1e-7" ixy="0" ixz="0" iyy="1e-7" iyz="0" izz="1e-7"/>
+    </inertial>
+  </link>
+
+  <!-- ===== ros2_control: velocity commands, position+velocity state ===== -->
+  <ros2_control name="PanTiltGazebo" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <joint name="pan_joint">
+      <command_interface name="velocity">
+        <param name="min">${-vel_limit}</param>
+        <param name="max">${vel_limit}</param>
+      </command_interface>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="tilt_joint">
+      <command_interface name="velocity">
+        <param name="min">${-vel_limit}</param>
+        <param name="max">${vel_limit}</param>
+      </command_interface>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(arg controllers_file)</parameters>
+      <ros>
+        <!-- joint_state_broadcaster publishes on the team topic -->
+        <remapping>/joint_states:=/pan_tilt/joint_states</remapping>
+      </ros>
+    </plugin>
+  </gazebo>
+
+</robot>

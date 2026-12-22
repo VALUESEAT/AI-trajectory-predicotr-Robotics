@@ -1,0 +1,15 @@
+80 flights: climb, extreme, flyby, near, random, straight, turn, waypoint
+
+NOW error, degrees (RMS / 95th percentile / max), after 5 s lock-on
+old: kp 2, no feed-forward, lead 0.3 s | new: kp 6, feed-forward tau 0.3 s, lead 0.1 s, aim 0 s ahead
+| flights | old RMS | old p95 | old max | new RMS | new p95 | new max |
+|---|---|---|---|---|---|---|
+| turn (10) | 0.171 | 0.378 | 0.591 | 0.037 | 0.068 | 0.175 |
+| straight (10) | 0.174 | 0.282 | 0.496 | 0.029 | 0.052 | 0.146 |
+| climb (10) | 0.186 | 0.312 | 0.401 | 0.030 | 0.054 | 0.140 |
+| waypoint (10) | 0.213 | 0.366 | 0.481 | 0.033 | 0.060 | 0.161 |
+| random (10) | 0.143 | 0.222 | 0.325 | 0.026 | 0.046 | 0.144 |
+| extreme (10) | 0.308 | 0.555 | 0.957 | 0.152 | 0.273 | 0.649 |
+| near (10) | 0.600 | 1.009 | 1.962 | 0.195 | 0.388 | 1.018 |
+| flyby (10) | 0.992 | 1.642 | 2.261 | 0.103 | 0.192 | 0.350 |
+| all | 0.327 | | | 0.092 | | |

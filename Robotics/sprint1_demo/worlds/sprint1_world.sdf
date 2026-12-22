@@ -1,0 +1,979 @@
+<?xml version="1.0"?>
+<!-- Sprint 1 world: flat terrain, a pad for the pan-tilt head at the origin, compass poles and range rings
+     so the size of the scene is readable. Axes: x = East, y = North, z = Up. Head at (0,0,0).
+     The aircraft is drawn about 20x life size, otherwise it would be a speck at 10 km. -->
+<sdf version="1.9">
+  <world name="sprint1">
+    <physics name="1ms" type="ignored"><max_step_size>0.001</max_step_size><real_time_factor>1.0</real_time_factor></physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <scene>
+      <ambient>0.55 0.58 0.62 1</ambient>
+      <background>0.45 0.68 0.92 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows><pose>0 0 500 0 0 0</pose>
+      <diffuse>1.0 0.96 0.88 1</diffuse><specular>0.3 0.3 0.3 1</specular>
+      <direction>-0.5 0.35 -0.8</direction>
+    </light>
+
+    <model name="ground"><static>true</static>
+      <link name="l">
+        <collision name="c"><geometry><plane><normal>0 0 1</normal><size>120000 120000</size></plane></geometry></collision>
+        <visual name="v"><geometry><plane><normal>0 0 1</normal><size>120000 120000</size></plane></geometry>
+          <material><ambient>0.30 0.48 0.26 1</ambient><diffuse>0.30 0.48 0.26 1</diffuse><specular>0.02 0.02 0.02 1</specular></material></visual>
+      </link></model>
+
+    <!-- concrete pad under the pan-tilt head -->
+    <model name="pad"><static>true</static><pose>0 0 0.01 0 0 0</pose>
+      <link name="l"><visual name="v"><geometry><cylinder><radius>3</radius><length>0.02</length></cylinder></geometry>
+        <material><ambient>0.55 0.55 0.57 1</ambient><diffuse>0.55 0.55 0.57 1</diffuse></material></visual></link></model>
+
+    <model name="pole_north_5km"><static>true</static><pose>0 5000 150 0 0 0</pose>
+      <link name="l"><visual name="v"><geometry><box><size>40 40 300</size></box></geometry>
+        <material><ambient>0.9 0.15 0.15 1</ambient><diffuse>0.9 0.15 0.15 1</diffuse></material></visual></link></model>
+    <model name="pole_north_10km"><static>true</static><pose>0 10000 150 0 0 0</pose>
+      <link name="l"><visual name="v"><geometry><box><size>40 40 300</size></box></geometry>
+        <material><ambient>0.9 0.15 0.15 1</ambient><diffuse>0.9 0.15 0.15 1</diffuse></material></visual></link></model>
+    <model name="pole_east_5km"><static>true</static><pose>5000 0 150 0 0 0</pose>
+      <link name="l"><visual name="v"><geometry><box><size>40 40 300</size></box></geometry>
+        <material><ambient>0.15 0.75 0.2 1</ambient><diffuse>0.15 0.75 0.2 1</diffuse></material></visual></link></model>
+    <model name="pole_east_10km"><static>true</static><pose>10000 0 150 0 0 0</pose>
+      <link name="l"><visual name="v"><geometry><box><size>40 40 300</size></box></geometry>
+        <material><ambient>0.15 0.75 0.2 1</ambient><diffuse>0.15 0.75 0.2 1</diffuse></material></visual></link></model>
+    <model name="pole_south_5km"><static>true</static><pose>0 -5000 150 0 0 0</pose>
+      <link name="l"><visual name="v"><geometry><box><size>40 40 300</size></box></geometry>
+        <material><ambient>0.2 0.3 0.9 1</ambient><diffuse>0.2 0.3 0.9 1</diffuse></material></visual></link></model>
+    <model name="pole_south_10km"><static>true</static><pose>0 -10000 150 0 0 0</pose>
+      <link name="l"><visual name="v"><geometry><box><size>40 40 300</size></box></geometry>
+        <material><ambient>0.2 0.3 0.9 1</ambient><diffuse>0.2 0.3 0.9 1</diffuse></material></visual></link></model>
+    <model name="pole_west_5km"><static>true</static><pose>-5000 0 150 0 0 0</pose>
+      <link name="l"><visual name="v"><geometry><box><size>40 40 300</size></box></geometry>
+        <material><ambient>0.95 0.8 0.1 1</ambient><diffuse>0.95 0.8 0.1 1</diffuse></material></visual></link></model>
+    <model name="pole_west_10km"><static>true</static><pose>-10000 0 150 0 0 0</pose>
+      <link name="l"><visual name="v"><geometry><box><size>40 40 300</size></box></geometry>
+        <material><ambient>0.95 0.8 0.1 1</ambient><diffuse>0.95 0.8 0.1 1</diffuse></material></visual></link></model>
+    <model name="ring5_0"><static>true</static><pose>5000.0 0.0 0.5 0 0 1.5708</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_1"><static>true</static><pose>4981.0 435.8 0.5 0 0 1.6581</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_2"><static>true</static><pose>4924.0 868.2 0.5 0 0 1.7453</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_3"><static>true</static><pose>4829.6 1294.1 0.5 0 0 1.8326</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_4"><static>true</static><pose>4698.5 1710.1 0.5 0 0 1.9199</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_5"><static>true</static><pose>4531.5 2113.1 0.5 0 0 2.0071</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_6"><static>true</static><pose>4330.1 2500.0 0.5 0 0 2.0944</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_7"><static>true</static><pose>4095.8 2867.9 0.5 0 0 2.1817</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_8"><static>true</static><pose>3830.2 3213.9 0.5 0 0 2.2689</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_9"><static>true</static><pose>3535.5 3535.5 0.5 0 0 2.3562</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_10"><static>true</static><pose>3213.9 3830.2 0.5 0 0 2.4435</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_11"><static>true</static><pose>2867.9 4095.8 0.5 0 0 2.5307</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_12"><static>true</static><pose>2500.0 4330.1 0.5 0 0 2.618</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_13"><static>true</static><pose>2113.1 4531.5 0.5 0 0 2.7053</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_14"><static>true</static><pose>1710.1 4698.5 0.5 0 0 2.7925</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_15"><static>true</static><pose>1294.1 4829.6 0.5 0 0 2.8798</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_16"><static>true</static><pose>868.2 4924.0 0.5 0 0 2.9671</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_17"><static>true</static><pose>435.8 4981.0 0.5 0 0 3.0543</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_18"><static>true</static><pose>0.0 5000.0 0.5 0 0 3.1416</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_19"><static>true</static><pose>-435.8 4981.0 0.5 0 0 3.2289</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_20"><static>true</static><pose>-868.2 4924.0 0.5 0 0 3.3161</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_21"><static>true</static><pose>-1294.1 4829.6 0.5 0 0 3.4034</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_22"><static>true</static><pose>-1710.1 4698.5 0.5 0 0 3.4907</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_23"><static>true</static><pose>-2113.1 4531.5 0.5 0 0 3.5779</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_24"><static>true</static><pose>-2500.0 4330.1 0.5 0 0 3.6652</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_25"><static>true</static><pose>-2867.9 4095.8 0.5 0 0 3.7525</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_26"><static>true</static><pose>-3213.9 3830.2 0.5 0 0 3.8397</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_27"><static>true</static><pose>-3535.5 3535.5 0.5 0 0 3.927</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_28"><static>true</static><pose>-3830.2 3213.9 0.5 0 0 4.0143</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_29"><static>true</static><pose>-4095.8 2867.9 0.5 0 0 4.1015</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_30"><static>true</static><pose>-4330.1 2500.0 0.5 0 0 4.1888</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_31"><static>true</static><pose>-4531.5 2113.1 0.5 0 0 4.2761</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_32"><static>true</static><pose>-4698.5 1710.1 0.5 0 0 4.3633</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_33"><static>true</static><pose>-4829.6 1294.1 0.5 0 0 4.4506</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_34"><static>true</static><pose>-4924.0 868.2 0.5 0 0 4.5379</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_35"><static>true</static><pose>-4981.0 435.8 0.5 0 0 4.6251</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_36"><static>true</static><pose>-5000.0 0.0 0.5 0 0 4.7124</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_37"><static>true</static><pose>-4981.0 -435.8 0.5 0 0 4.7997</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_38"><static>true</static><pose>-4924.0 -868.2 0.5 0 0 4.8869</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_39"><static>true</static><pose>-4829.6 -1294.1 0.5 0 0 4.9742</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_40"><static>true</static><pose>-4698.5 -1710.1 0.5 0 0 5.0615</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_41"><static>true</static><pose>-4531.5 -2113.1 0.5 0 0 5.1487</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_42"><static>true</static><pose>-4330.1 -2500.0 0.5 0 0 5.236</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_43"><static>true</static><pose>-4095.8 -2867.9 0.5 0 0 5.3233</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_44"><static>true</static><pose>-3830.2 -3213.9 0.5 0 0 5.4105</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_45"><static>true</static><pose>-3535.5 -3535.5 0.5 0 0 5.4978</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_46"><static>true</static><pose>-3213.9 -3830.2 0.5 0 0 5.5851</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_47"><static>true</static><pose>-2867.9 -4095.8 0.5 0 0 5.6723</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_48"><static>true</static><pose>-2500.0 -4330.1 0.5 0 0 5.7596</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_49"><static>true</static><pose>-2113.1 -4531.5 0.5 0 0 5.8469</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_50"><static>true</static><pose>-1710.1 -4698.5 0.5 0 0 5.9341</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_51"><static>true</static><pose>-1294.1 -4829.6 0.5 0 0 6.0214</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_52"><static>true</static><pose>-868.2 -4924.0 0.5 0 0 6.1087</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_53"><static>true</static><pose>-435.8 -4981.0 0.5 0 0 6.1959</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_54"><static>true</static><pose>-0.0 -5000.0 0.5 0 0 6.2832</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_55"><static>true</static><pose>435.8 -4981.0 0.5 0 0 6.3705</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_56"><static>true</static><pose>868.2 -4924.0 0.5 0 0 6.4577</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_57"><static>true</static><pose>1294.1 -4829.6 0.5 0 0 6.545</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_58"><static>true</static><pose>1710.1 -4698.5 0.5 0 0 6.6323</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_59"><static>true</static><pose>2113.1 -4531.5 0.5 0 0 6.7195</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_60"><static>true</static><pose>2500.0 -4330.1 0.5 0 0 6.8068</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_61"><static>true</static><pose>2867.9 -4095.8 0.5 0 0 6.8941</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_62"><static>true</static><pose>3213.9 -3830.2 0.5 0 0 6.9813</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_63"><static>true</static><pose>3535.5 -3535.5 0.5 0 0 7.0686</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_64"><static>true</static><pose>3830.2 -3213.9 0.5 0 0 7.1558</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_65"><static>true</static><pose>4095.8 -2867.9 0.5 0 0 7.2431</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_66"><static>true</static><pose>4330.1 -2500.0 0.5 0 0 7.3304</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_67"><static>true</static><pose>4531.5 -2113.1 0.5 0 0 7.4176</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_68"><static>true</static><pose>4698.5 -1710.1 0.5 0 0 7.5049</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_69"><static>true</static><pose>4829.6 -1294.1 0.5 0 0 7.5922</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_70"><static>true</static><pose>4924.0 -868.2 0.5 0 0 7.6794</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring5_71"><static>true</static><pose>4981.0 -435.8 0.5 0 0 7.7667</pose>
+      <link name="l"><visual name="v"><geometry><box><size>261.79938779914943 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_0"><static>true</static><pose>10000.0 0.0 0.5 0 0 1.5708</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_1"><static>true</static><pose>9961.9 871.6 0.5 0 0 1.6581</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_2"><static>true</static><pose>9848.1 1736.5 0.5 0 0 1.7453</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_3"><static>true</static><pose>9659.3 2588.2 0.5 0 0 1.8326</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_4"><static>true</static><pose>9396.9 3420.2 0.5 0 0 1.9199</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_5"><static>true</static><pose>9063.1 4226.2 0.5 0 0 2.0071</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_6"><static>true</static><pose>8660.3 5000.0 0.5 0 0 2.0944</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_7"><static>true</static><pose>8191.5 5735.8 0.5 0 0 2.1817</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_8"><static>true</static><pose>7660.4 6427.9 0.5 0 0 2.2689</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_9"><static>true</static><pose>7071.1 7071.1 0.5 0 0 2.3562</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_10"><static>true</static><pose>6427.9 7660.4 0.5 0 0 2.4435</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_11"><static>true</static><pose>5735.8 8191.5 0.5 0 0 2.5307</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_12"><static>true</static><pose>5000.0 8660.3 0.5 0 0 2.618</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_13"><static>true</static><pose>4226.2 9063.1 0.5 0 0 2.7053</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_14"><static>true</static><pose>3420.2 9396.9 0.5 0 0 2.7925</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_15"><static>true</static><pose>2588.2 9659.3 0.5 0 0 2.8798</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_16"><static>true</static><pose>1736.5 9848.1 0.5 0 0 2.9671</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_17"><static>true</static><pose>871.6 9961.9 0.5 0 0 3.0543</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_18"><static>true</static><pose>0.0 10000.0 0.5 0 0 3.1416</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_19"><static>true</static><pose>-871.6 9961.9 0.5 0 0 3.2289</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_20"><static>true</static><pose>-1736.5 9848.1 0.5 0 0 3.3161</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_21"><static>true</static><pose>-2588.2 9659.3 0.5 0 0 3.4034</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_22"><static>true</static><pose>-3420.2 9396.9 0.5 0 0 3.4907</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_23"><static>true</static><pose>-4226.2 9063.1 0.5 0 0 3.5779</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_24"><static>true</static><pose>-5000.0 8660.3 0.5 0 0 3.6652</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_25"><static>true</static><pose>-5735.8 8191.5 0.5 0 0 3.7525</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_26"><static>true</static><pose>-6427.9 7660.4 0.5 0 0 3.8397</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_27"><static>true</static><pose>-7071.1 7071.1 0.5 0 0 3.927</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_28"><static>true</static><pose>-7660.4 6427.9 0.5 0 0 4.0143</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_29"><static>true</static><pose>-8191.5 5735.8 0.5 0 0 4.1015</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_30"><static>true</static><pose>-8660.3 5000.0 0.5 0 0 4.1888</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_31"><static>true</static><pose>-9063.1 4226.2 0.5 0 0 4.2761</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_32"><static>true</static><pose>-9396.9 3420.2 0.5 0 0 4.3633</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_33"><static>true</static><pose>-9659.3 2588.2 0.5 0 0 4.4506</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_34"><static>true</static><pose>-9848.1 1736.5 0.5 0 0 4.5379</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_35"><static>true</static><pose>-9961.9 871.6 0.5 0 0 4.6251</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_36"><static>true</static><pose>-10000.0 0.0 0.5 0 0 4.7124</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_37"><static>true</static><pose>-9961.9 -871.6 0.5 0 0 4.7997</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_38"><static>true</static><pose>-9848.1 -1736.5 0.5 0 0 4.8869</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_39"><static>true</static><pose>-9659.3 -2588.2 0.5 0 0 4.9742</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_40"><static>true</static><pose>-9396.9 -3420.2 0.5 0 0 5.0615</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_41"><static>true</static><pose>-9063.1 -4226.2 0.5 0 0 5.1487</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_42"><static>true</static><pose>-8660.3 -5000.0 0.5 0 0 5.236</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_43"><static>true</static><pose>-8191.5 -5735.8 0.5 0 0 5.3233</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_44"><static>true</static><pose>-7660.4 -6427.9 0.5 0 0 5.4105</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_45"><static>true</static><pose>-7071.1 -7071.1 0.5 0 0 5.4978</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_46"><static>true</static><pose>-6427.9 -7660.4 0.5 0 0 5.5851</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_47"><static>true</static><pose>-5735.8 -8191.5 0.5 0 0 5.6723</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_48"><static>true</static><pose>-5000.0 -8660.3 0.5 0 0 5.7596</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_49"><static>true</static><pose>-4226.2 -9063.1 0.5 0 0 5.8469</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_50"><static>true</static><pose>-3420.2 -9396.9 0.5 0 0 5.9341</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_51"><static>true</static><pose>-2588.2 -9659.3 0.5 0 0 6.0214</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_52"><static>true</static><pose>-1736.5 -9848.1 0.5 0 0 6.1087</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_53"><static>true</static><pose>-871.6 -9961.9 0.5 0 0 6.1959</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_54"><static>true</static><pose>-0.0 -10000.0 0.5 0 0 6.2832</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_55"><static>true</static><pose>871.6 -9961.9 0.5 0 0 6.3705</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_56"><static>true</static><pose>1736.5 -9848.1 0.5 0 0 6.4577</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_57"><static>true</static><pose>2588.2 -9659.3 0.5 0 0 6.545</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_58"><static>true</static><pose>3420.2 -9396.9 0.5 0 0 6.6323</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_59"><static>true</static><pose>4226.2 -9063.1 0.5 0 0 6.7195</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_60"><static>true</static><pose>5000.0 -8660.3 0.5 0 0 6.8068</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_61"><static>true</static><pose>5735.8 -8191.5 0.5 0 0 6.8941</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_62"><static>true</static><pose>6427.9 -7660.4 0.5 0 0 6.9813</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_63"><static>true</static><pose>7071.1 -7071.1 0.5 0 0 7.0686</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_64"><static>true</static><pose>7660.4 -6427.9 0.5 0 0 7.1558</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_65"><static>true</static><pose>8191.5 -5735.8 0.5 0 0 7.2431</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_66"><static>true</static><pose>8660.3 -5000.0 0.5 0 0 7.3304</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_67"><static>true</static><pose>9063.1 -4226.2 0.5 0 0 7.4176</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_68"><static>true</static><pose>9396.9 -3420.2 0.5 0 0 7.5049</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_69"><static>true</static><pose>9659.3 -2588.2 0.5 0 0 7.5922</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_70"><static>true</static><pose>9848.1 -1736.5 0.5 0 0 7.6794</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring10_71"><static>true</static><pose>9961.9 -871.6 0.5 0 0 7.7667</pose>
+      <link name="l"><visual name="v"><geometry><box><size>523.5987755982989 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_0"><static>true</static><pose>15000.0 0.0 0.5 0 0 1.5708</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_1"><static>true</static><pose>14942.9 1307.3 0.5 0 0 1.6581</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_2"><static>true</static><pose>14772.1 2604.7 0.5 0 0 1.7453</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_3"><static>true</static><pose>14488.9 3882.3 0.5 0 0 1.8326</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_4"><static>true</static><pose>14095.4 5130.3 0.5 0 0 1.9199</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_5"><static>true</static><pose>13594.6 6339.3 0.5 0 0 2.0071</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_6"><static>true</static><pose>12990.4 7500.0 0.5 0 0 2.0944</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_7"><static>true</static><pose>12287.3 8603.6 0.5 0 0 2.1817</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_8"><static>true</static><pose>11490.7 9641.8 0.5 0 0 2.2689</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_9"><static>true</static><pose>10606.6 10606.6 0.5 0 0 2.3562</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_10"><static>true</static><pose>9641.8 11490.7 0.5 0 0 2.4435</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_11"><static>true</static><pose>8603.6 12287.3 0.5 0 0 2.5307</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_12"><static>true</static><pose>7500.0 12990.4 0.5 0 0 2.618</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_13"><static>true</static><pose>6339.3 13594.6 0.5 0 0 2.7053</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_14"><static>true</static><pose>5130.3 14095.4 0.5 0 0 2.7925</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_15"><static>true</static><pose>3882.3 14488.9 0.5 0 0 2.8798</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_16"><static>true</static><pose>2604.7 14772.1 0.5 0 0 2.9671</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_17"><static>true</static><pose>1307.3 14942.9 0.5 0 0 3.0543</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_18"><static>true</static><pose>0.0 15000.0 0.5 0 0 3.1416</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_19"><static>true</static><pose>-1307.3 14942.9 0.5 0 0 3.2289</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_20"><static>true</static><pose>-2604.7 14772.1 0.5 0 0 3.3161</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_21"><static>true</static><pose>-3882.3 14488.9 0.5 0 0 3.4034</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_22"><static>true</static><pose>-5130.3 14095.4 0.5 0 0 3.4907</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_23"><static>true</static><pose>-6339.3 13594.6 0.5 0 0 3.5779</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_24"><static>true</static><pose>-7500.0 12990.4 0.5 0 0 3.6652</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_25"><static>true</static><pose>-8603.6 12287.3 0.5 0 0 3.7525</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_26"><static>true</static><pose>-9641.8 11490.7 0.5 0 0 3.8397</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_27"><static>true</static><pose>-10606.6 10606.6 0.5 0 0 3.927</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_28"><static>true</static><pose>-11490.7 9641.8 0.5 0 0 4.0143</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_29"><static>true</static><pose>-12287.3 8603.6 0.5 0 0 4.1015</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_30"><static>true</static><pose>-12990.4 7500.0 0.5 0 0 4.1888</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_31"><static>true</static><pose>-13594.6 6339.3 0.5 0 0 4.2761</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_32"><static>true</static><pose>-14095.4 5130.3 0.5 0 0 4.3633</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_33"><static>true</static><pose>-14488.9 3882.3 0.5 0 0 4.4506</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_34"><static>true</static><pose>-14772.1 2604.7 0.5 0 0 4.5379</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_35"><static>true</static><pose>-14942.9 1307.3 0.5 0 0 4.6251</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_36"><static>true</static><pose>-15000.0 0.0 0.5 0 0 4.7124</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_37"><static>true</static><pose>-14942.9 -1307.3 0.5 0 0 4.7997</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_38"><static>true</static><pose>-14772.1 -2604.7 0.5 0 0 4.8869</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_39"><static>true</static><pose>-14488.9 -3882.3 0.5 0 0 4.9742</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_40"><static>true</static><pose>-14095.4 -5130.3 0.5 0 0 5.0615</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_41"><static>true</static><pose>-13594.6 -6339.3 0.5 0 0 5.1487</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_42"><static>true</static><pose>-12990.4 -7500.0 0.5 0 0 5.236</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_43"><static>true</static><pose>-12287.3 -8603.6 0.5 0 0 5.3233</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_44"><static>true</static><pose>-11490.7 -9641.8 0.5 0 0 5.4105</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_45"><static>true</static><pose>-10606.6 -10606.6 0.5 0 0 5.4978</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_46"><static>true</static><pose>-9641.8 -11490.7 0.5 0 0 5.5851</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_47"><static>true</static><pose>-8603.6 -12287.3 0.5 0 0 5.6723</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_48"><static>true</static><pose>-7500.0 -12990.4 0.5 0 0 5.7596</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_49"><static>true</static><pose>-6339.3 -13594.6 0.5 0 0 5.8469</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_50"><static>true</static><pose>-5130.3 -14095.4 0.5 0 0 5.9341</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_51"><static>true</static><pose>-3882.3 -14488.9 0.5 0 0 6.0214</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_52"><static>true</static><pose>-2604.7 -14772.1 0.5 0 0 6.1087</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_53"><static>true</static><pose>-1307.3 -14942.9 0.5 0 0 6.1959</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_54"><static>true</static><pose>-0.0 -15000.0 0.5 0 0 6.2832</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_55"><static>true</static><pose>1307.3 -14942.9 0.5 0 0 6.3705</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_56"><static>true</static><pose>2604.7 -14772.1 0.5 0 0 6.4577</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_57"><static>true</static><pose>3882.3 -14488.9 0.5 0 0 6.545</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_58"><static>true</static><pose>5130.3 -14095.4 0.5 0 0 6.6323</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_59"><static>true</static><pose>6339.3 -13594.6 0.5 0 0 6.7195</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_60"><static>true</static><pose>7500.0 -12990.4 0.5 0 0 6.8068</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_61"><static>true</static><pose>8603.6 -12287.3 0.5 0 0 6.8941</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_62"><static>true</static><pose>9641.8 -11490.7 0.5 0 0 6.9813</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_63"><static>true</static><pose>10606.6 -10606.6 0.5 0 0 7.0686</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_64"><static>true</static><pose>11490.7 -9641.8 0.5 0 0 7.1558</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_65"><static>true</static><pose>12287.3 -8603.6 0.5 0 0 7.2431</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_66"><static>true</static><pose>12990.4 -7500.0 0.5 0 0 7.3304</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_67"><static>true</static><pose>13594.6 -6339.3 0.5 0 0 7.4176</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_68"><static>true</static><pose>14095.4 -5130.3 0.5 0 0 7.5049</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_69"><static>true</static><pose>14488.9 -3882.3 0.5 0 0 7.5922</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_70"><static>true</static><pose>14772.1 -2604.7 0.5 0 0 7.6794</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring15_71"><static>true</static><pose>14942.9 -1307.3 0.5 0 0 7.7667</pose>
+      <link name="l"><visual name="v"><geometry><box><size>785.3981633974482 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_0"><static>true</static><pose>20000.0 0.0 0.5 0 0 1.5708</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_1"><static>true</static><pose>19923.9 1743.1 0.5 0 0 1.6581</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_2"><static>true</static><pose>19696.2 3473.0 0.5 0 0 1.7453</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_3"><static>true</static><pose>19318.5 5176.4 0.5 0 0 1.8326</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_4"><static>true</static><pose>18793.9 6840.4 0.5 0 0 1.9199</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_5"><static>true</static><pose>18126.2 8452.4 0.5 0 0 2.0071</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_6"><static>true</static><pose>17320.5 10000.0 0.5 0 0 2.0944</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_7"><static>true</static><pose>16383.0 11471.5 0.5 0 0 2.1817</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_8"><static>true</static><pose>15320.9 12855.8 0.5 0 0 2.2689</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_9"><static>true</static><pose>14142.1 14142.1 0.5 0 0 2.3562</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_10"><static>true</static><pose>12855.8 15320.9 0.5 0 0 2.4435</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_11"><static>true</static><pose>11471.5 16383.0 0.5 0 0 2.5307</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_12"><static>true</static><pose>10000.0 17320.5 0.5 0 0 2.618</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_13"><static>true</static><pose>8452.4 18126.2 0.5 0 0 2.7053</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_14"><static>true</static><pose>6840.4 18793.9 0.5 0 0 2.7925</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_15"><static>true</static><pose>5176.4 19318.5 0.5 0 0 2.8798</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_16"><static>true</static><pose>3473.0 19696.2 0.5 0 0 2.9671</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_17"><static>true</static><pose>1743.1 19923.9 0.5 0 0 3.0543</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_18"><static>true</static><pose>0.0 20000.0 0.5 0 0 3.1416</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_19"><static>true</static><pose>-1743.1 19923.9 0.5 0 0 3.2289</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_20"><static>true</static><pose>-3473.0 19696.2 0.5 0 0 3.3161</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_21"><static>true</static><pose>-5176.4 19318.5 0.5 0 0 3.4034</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_22"><static>true</static><pose>-6840.4 18793.9 0.5 0 0 3.4907</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_23"><static>true</static><pose>-8452.4 18126.2 0.5 0 0 3.5779</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_24"><static>true</static><pose>-10000.0 17320.5 0.5 0 0 3.6652</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_25"><static>true</static><pose>-11471.5 16383.0 0.5 0 0 3.7525</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_26"><static>true</static><pose>-12855.8 15320.9 0.5 0 0 3.8397</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_27"><static>true</static><pose>-14142.1 14142.1 0.5 0 0 3.927</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_28"><static>true</static><pose>-15320.9 12855.8 0.5 0 0 4.0143</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_29"><static>true</static><pose>-16383.0 11471.5 0.5 0 0 4.1015</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_30"><static>true</static><pose>-17320.5 10000.0 0.5 0 0 4.1888</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_31"><static>true</static><pose>-18126.2 8452.4 0.5 0 0 4.2761</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_32"><static>true</static><pose>-18793.9 6840.4 0.5 0 0 4.3633</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_33"><static>true</static><pose>-19318.5 5176.4 0.5 0 0 4.4506</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_34"><static>true</static><pose>-19696.2 3473.0 0.5 0 0 4.5379</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_35"><static>true</static><pose>-19923.9 1743.1 0.5 0 0 4.6251</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_36"><static>true</static><pose>-20000.0 0.0 0.5 0 0 4.7124</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_37"><static>true</static><pose>-19923.9 -1743.1 0.5 0 0 4.7997</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_38"><static>true</static><pose>-19696.2 -3473.0 0.5 0 0 4.8869</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_39"><static>true</static><pose>-19318.5 -5176.4 0.5 0 0 4.9742</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_40"><static>true</static><pose>-18793.9 -6840.4 0.5 0 0 5.0615</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_41"><static>true</static><pose>-18126.2 -8452.4 0.5 0 0 5.1487</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_42"><static>true</static><pose>-17320.5 -10000.0 0.5 0 0 5.236</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_43"><static>true</static><pose>-16383.0 -11471.5 0.5 0 0 5.3233</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_44"><static>true</static><pose>-15320.9 -12855.8 0.5 0 0 5.4105</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_45"><static>true</static><pose>-14142.1 -14142.1 0.5 0 0 5.4978</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_46"><static>true</static><pose>-12855.8 -15320.9 0.5 0 0 5.5851</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_47"><static>true</static><pose>-11471.5 -16383.0 0.5 0 0 5.6723</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_48"><static>true</static><pose>-10000.0 -17320.5 0.5 0 0 5.7596</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_49"><static>true</static><pose>-8452.4 -18126.2 0.5 0 0 5.8469</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_50"><static>true</static><pose>-6840.4 -18793.9 0.5 0 0 5.9341</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_51"><static>true</static><pose>-5176.4 -19318.5 0.5 0 0 6.0214</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_52"><static>true</static><pose>-3473.0 -19696.2 0.5 0 0 6.1087</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_53"><static>true</static><pose>-1743.1 -19923.9 0.5 0 0 6.1959</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_54"><static>true</static><pose>-0.0 -20000.0 0.5 0 0 6.2832</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_55"><static>true</static><pose>1743.1 -19923.9 0.5 0 0 6.3705</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_56"><static>true</static><pose>3473.0 -19696.2 0.5 0 0 6.4577</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_57"><static>true</static><pose>5176.4 -19318.5 0.5 0 0 6.545</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_58"><static>true</static><pose>6840.4 -18793.9 0.5 0 0 6.6323</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_59"><static>true</static><pose>8452.4 -18126.2 0.5 0 0 6.7195</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_60"><static>true</static><pose>10000.0 -17320.5 0.5 0 0 6.8068</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_61"><static>true</static><pose>11471.5 -16383.0 0.5 0 0 6.8941</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_62"><static>true</static><pose>12855.8 -15320.9 0.5 0 0 6.9813</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_63"><static>true</static><pose>14142.1 -14142.1 0.5 0 0 7.0686</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_64"><static>true</static><pose>15320.9 -12855.8 0.5 0 0 7.1558</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_65"><static>true</static><pose>16383.0 -11471.5 0.5 0 0 7.2431</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_66"><static>true</static><pose>17320.5 -10000.0 0.5 0 0 7.3304</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_67"><static>true</static><pose>18126.2 -8452.4 0.5 0 0 7.4176</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_68"><static>true</static><pose>18793.9 -6840.4 0.5 0 0 7.5049</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_69"><static>true</static><pose>19318.5 -5176.4 0.5 0 0 7.5922</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_70"><static>true</static><pose>19696.2 -3473.0 0.5 0 0 7.6794</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="ring20_71"><static>true</static><pose>19923.9 -1743.1 0.5 0 0 7.7667</pose>
+      <link name="l"><visual name="v"><geometry><box><size>1047.1975511965977 25 1</size></box></geometry>
+        <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <!-- the aircraft: moved every 0.1 s by sprint1_demo gz_aircraft_relay. Nose points along +x. -->
+    <model name="aircraft"><static>true</static><pose>3000 0 1500 0 0 0</pose>
+      <link name="body">
+        <visual name="fuselage"><pose>0 0 0 0 1.5708 0</pose>
+          <geometry><cylinder><radius>12</radius><length>180</length></cylinder></geometry>
+          <material><ambient>0.95 0.95 0.97 1</ambient><diffuse>0.95 0.95 0.97 1</diffuse></material></visual>
+        <visual name="nose"><pose>95 0 0 0 0 0</pose>
+          <geometry><sphere><radius>12</radius></sphere></geometry>
+          <material><ambient>0.95 0.95 0.97 1</ambient><diffuse>0.95 0.95 0.97 1</diffuse></material></visual>
+        <visual name="wings"><pose>-5 0 -2 0 0 0</pose>
+          <geometry><box><size>40 260 3</size></box></geometry>
+          <material><ambient>0.85 0.85 0.9 1</ambient><diffuse>0.85 0.85 0.9 1</diffuse></material></visual>
+        <visual name="tailplane"><pose>-80 0 2 0 0 0</pose>
+          <geometry><box><size>20 90 2</size></box></geometry>
+          <material><ambient>0.85 0.85 0.9 1</ambient><diffuse>0.85 0.85 0.9 1</diffuse></material></visual>
+        <visual name="fin"><pose>-80 0 22 0 0 0</pose>
+          <geometry><box><size>26 3 40</size></box></geometry>
+          <material><ambient>0.85 0.1 0.1 1</ambient><diffuse>0.85 0.1 0.1 1</diffuse></material></visual>
+      </link></model>
+
+    <gui fullscreen="0">
+      <plugin filename="MinimalScene" name="3D View">
+        <gz-gui><title>3D View</title><property type="bool" key="showTitleBar">false</property>
+          <property type="string" key="state">docked</property></gz-gui>
+        <engine>ogre2</engine><scene>scene</scene><ambient_light>0.5 0.5 0.5</ambient_light>
+        <background_color>0.45 0.68 0.92</background_color>
+        <camera_pose>-14 -10 5 0 0.12 0.62</camera_pose>
+        <camera_clip><near>0.1</near><far>60000</far></camera_clip>
+      </plugin>
+      <plugin filename="GzSceneManager" name="Scene Manager">
+        <gz-gui><property key="resizable" type="bool">false</property><property key="width" type="double">5</property>
+          <property key="height" type="double">5</property><property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property></gz-gui></plugin>
+      <plugin filename="InteractiveViewControl" name="Interactive view control">
+        <gz-gui><property key="resizable" type="bool">false</property><property key="width" type="double">5</property>
+          <property key="height" type="double">5</property><property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property></gz-gui></plugin>
+      <plugin filename="CameraTracking" name="Camera Tracking">
+        <gz-gui><property key="resizable" type="bool">false</property><property key="width" type="double">5</property>
+          <property key="height" type="double">5</property><property key="state" type="string">floating</property>
+          <property key="showTitleBar" type="bool">false</property></gz-gui></plugin>
+      <plugin filename="WorldControl" name="World control">
+        <gz-gui><title>World control</title><property type="bool" key="showTitleBar">false</property>
+          <property type="bool" key="resizable">false</property><property type="double" key="height">72</property>
+          <property type="double" key="width">121</property><property type="double" key="z">1</property>
+          <property type="string" key="state">floating</property>
+          <anchors target="3D View"><line own="left" target="left"/><line own="bottom" target="bottom"/></anchors></gz-gui>
+        <play_pause>true</play_pause><step>true</step><start_paused>false</start_paused></plugin>
+      <plugin filename="WorldStats" name="World stats">
+        <gz-gui><title>World stats</title><property type="bool" key="showTitleBar">false</property>
+          <property type="bool" key="resizable">false</property><property type="double" key="height">110</property>
+          <property type="double" key="width">290</property><property type="double" key="z">1</property>
+          <property type="string" key="state">floating</property>
+          <anchors target="3D View"><line own="right" target="right"/><line own="bottom" target="bottom"/></anchors></gz-gui>
+        <sim_time>true</sim_time><real_time>true</real_time><real_time_factor>true</real_time_factor><iterations>false</iterations></plugin>
+    </gui>
+  </world>
+</sdf>

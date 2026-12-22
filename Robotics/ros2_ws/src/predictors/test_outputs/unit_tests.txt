@@ -1,0 +1,17 @@
+# Unit tests, run 2026-12-13 20:12
+$ python3 -m pytest Robotics/ros2_ws/src/predictors/test Robotics/ros2_ws/src/pan_tilt_bringup/test -v
+Robotics/ros2_ws/src/predictors/test/test_ai_model.py::test_features_newest_is_zero_relative PASSED [  7%]
+Robotics/ros2_ws/src/predictors/test/test_ai_model.py::test_predict_position_is_near_last_measurement_for_untrained_model PASSED [ 14%]
+Robotics/ros2_ws/src/predictors/test/test_ai_model.py::test_make_index_respects_flight_boundaries PASSED [ 21%]
+Robotics/ros2_ws/src/predictors/test/test_ai_model.py::test_checkpoint_round_trip PASSED [ 28%]
+Robotics/ros2_ws/src/predictors/test/test_ai_model.py::test_training_smoke PASSED [ 35%]
+Robotics/ros2_ws/src/predictors/test/test_demo.py::test_chase_camera_keeps_head_in_frame PASSED [ 42%]
+Robotics/ros2_ws/src/predictors/test/test_demo.py::test_chase_camera_is_behind_the_head PASSED [ 50%]
+Robotics/ros2_ws/src/predictors/test/test_demo.py::test_scope_offsets_zero_on_line_of_sight PASSED [ 57%]
+Robotics/ros2_ws/src/predictors/test/test_demo.py::test_scope_offsets_sign PASSED [ 64%]
+Robotics/ros2_ws/src/predictors/test/test_demo.py::test_look_angles_point_at_aircraft PASSED [ 71%]
+Robotics/ros2_ws/src/predictors/test/test_demo.py::test_angle_between_identical_directions_is_zero PASSED [ 78%]
+Robotics/ros2_ws/src/pan_tilt_bringup/test/test_core.py::test_core_agrees_with_shared_helpers PASSED [ 85%]
+Robotics/ros2_ws/src/pan_tilt_bringup/test/test_core.py::test_lag_step_converges_wraps_and_limits_rate PASSED [ 92%]
+Robotics/ros2_ws/src/pan_tilt_bringup/test/test_core.py::test_end_to_end_log_and_accuracy PASSED [100%]
+============================== 14 passed in 2.39s ==============================

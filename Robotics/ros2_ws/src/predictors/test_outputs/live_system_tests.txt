@@ -1,0 +1,35 @@
+# Live system tests, scored with Robotics/scripts/check_log.py (pointing error in degrees, first 10 s skipped)
+# Logs: runs made on 2026-12-13 with the stand-in chain (pan_tilt_bringup system.launch.py), 10 m noise unless stated
+
+## 1. Pass/fail check (check_ai_predictor.sh): turn flight, head lag 0.3 s, 60 s each, vs aircraft now
+no predictor : RMS 0.138 deg, max 0.243 deg
+AI predictor : RMS 0.041 deg, max 0.099 deg
+rule: AI better than no predictor and AI RMS < 0.1 deg  ->  PASS
+
+## 2. Head lag test (run_lag_test.sh), vs aircraft now
+lag    flight    | no predictor                   | AI predictor                  
+0.3s   straight  | RMS 0.114 deg, max 0.209 deg   | RMS 0.026 deg, max 0.081 deg  
+0.3s   turn      | RMS 0.126 deg, max 0.257 deg   | RMS 0.035 deg, max 0.110 deg  
+0.3s   random    | RMS 0.135 deg, max 0.258 deg   | RMS 0.028 deg, max 0.090 deg  
+0.5s   straight  | RMS 0.194 deg, max 0.298 deg   | RMS 0.077 deg, max 0.147 deg  
+0.5s   turn      | RMS 0.206 deg, max 0.350 deg   | RMS 0.082 deg, max 0.174 deg  
+0.5s   random    | RMS 0.220 deg, max 0.340 deg   | RMS 0.091 deg, max 0.179 deg  
+
+## 3. Matrix (run_matrix.sh): 5 flights x 3 noise levels, stand-in head with no lag
+## 'vs now' = vs aircraft now; 'vs +0.3 s' = vs where the aircraft is 0.3 s later (the AI's target)
+flight    noise  | no pred vs now               | no pred vs +0.3 s            | AI vs now                    | AI vs +0.3 s                
+straight  2.0m   | RMS 0.057 deg, max 0.618 deg | RMS 0.171 deg, max 0.538 deg | RMS 0.063 deg, max 1.127 deg | RMS 0.058 deg, max 0.996 deg
+straight  10.0m  | RMS 0.065 deg, max 0.880 deg | RMS 0.174 deg, max 0.761 deg | RMS 0.068 deg, max 0.148 deg | RMS 0.058 deg, max 0.130 deg
+straight  25.0m  | RMS 0.090 deg, max 0.662 deg | RMS 0.185 deg, max 0.571 deg | RMS 0.083 deg, max 0.225 deg | RMS 0.082 deg, max 0.216 deg
+turn      2.0m   | RMS 0.061 deg, max 1.254 deg | RMS 0.184 deg, max 1.092 deg | RMS 0.066 deg, max 0.134 deg | RMS 0.063 deg, max 0.118 deg
+turn      10.0m  | RMS 0.075 deg, max 0.199 deg | RMS 0.192 deg, max 0.363 deg | RMS 0.075 deg, max 0.170 deg | RMS 0.070 deg, max 0.191 deg
+turn      25.0m  | RMS 0.113 deg, max 0.374 deg | RMS 0.208 deg, max 0.529 deg | RMS 0.112 deg, max 0.311 deg | RMS 0.098 deg, max 0.270 deg
+climb     2.0m   | RMS 0.063 deg, max 0.115 deg | RMS 0.192 deg, max 0.282 deg | RMS 0.068 deg, max 0.118 deg | RMS 0.064 deg, max 0.127 deg
+climb     10.0m  | RMS 0.076 deg, max 1.024 deg | RMS 0.200 deg, max 0.893 deg | RMS 0.075 deg, max 0.172 deg | RMS 0.067 deg, max 0.149 deg
+climb     25.0m  | RMS 0.099 deg, max 0.287 deg | RMS 0.206 deg, max 0.453 deg | RMS 0.098 deg, max 0.267 deg | RMS 0.083 deg, max 0.230 deg
+waypoint  2.0m   | RMS 0.073 deg, max 0.125 deg | RMS 0.224 deg, max 0.311 deg | RMS 0.081 deg, max 0.130 deg | RMS 0.073 deg, max 0.121 deg
+waypoint  10.0m  | RMS 0.077 deg, max 0.178 deg | RMS 0.225 deg, max 0.359 deg | RMS 0.086 deg, max 0.815 deg | RMS 0.080 deg, max 0.720 deg
+waypoint  25.0m  | RMS 0.102 deg, max 1.167 deg | RMS 0.236 deg, max 1.017 deg | RMS 0.098 deg, max 0.260 deg | RMS 0.094 deg, max 0.225 deg
+random    2.0m   | RMS 0.066 deg, max 0.138 deg | RMS 0.200 deg, max 0.323 deg | RMS 0.068 deg, max 0.123 deg | RMS 0.071 deg, max 0.144 deg
+random    10.0m  | RMS 0.072 deg, max 0.176 deg | RMS 0.201 deg, max 0.355 deg | RMS 0.075 deg, max 0.170 deg | RMS 0.074 deg, max 0.178 deg
+random    25.0m  | RMS 0.105 deg, max 0.342 deg | RMS 0.218 deg, max 0.512 deg | RMS 0.096 deg, max 0.631 deg | RMS 0.102 deg, max 0.568 deg

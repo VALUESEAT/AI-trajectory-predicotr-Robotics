@@ -1,0 +1,91 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Ground grid (1 km cells)
+      Enabled: true
+      Reference Frame: <Fixed Frame>
+      Cell Size: 1000
+      Plane Cell Count: 24
+      Color: 90; 90; 90
+      Value: true
+    - Class: rviz_default_plugins/RobotModel
+      Name: Pan-tilt head
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Depth: 5
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /robot_description
+      Visual Enabled: true
+      Collision Enabled: false
+      Alpha: 1
+      Value: true
+    - Class: rviz_default_plugins/Marker
+      Name: Aircraft
+      Enabled: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /aircraft/marker
+      Value: true
+    - Class: rviz_default_plugins/Marker
+      Name: Aircraft trail
+      Enabled: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /aircraft/trail
+      Value: true
+    - Class: rviz_default_plugins/Marker
+      Name: Line of sight
+      Enabled: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /pointer/beam
+      Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 30; 34; 44
+    Fixed Frame: world
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 16000
+      Focal Point:
+        X: 4000
+        Y: 2000
+        Z: 1500
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.05
+      Far Clip Distance: 200000
+      Near Clip Distance: 1
+      Name: Current View
+      Pitch: 0.6
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz_default_plugins)
+      Yaw: 5.2
+    Saved: ~
+Window Geometry:
+  Height: 900
+  Width: 1300
