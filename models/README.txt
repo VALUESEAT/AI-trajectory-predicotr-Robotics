@@ -5,7 +5,7 @@ of its run (lowest validation error), not the last epoch. Load with predictors/a
 Every model: 2-layer GRU, input = last 20 measurements (2 s at 10 Hz), 10 m training noise unless noted.
 
 main_model/
-  ai_predictor.pt          THE MODEL USED IN THE DEMO. Colab T4 run, predicts 0.3 s ahead.
+  ai_predictor.pt          The first model (Sprint 2). Colab T4 run, predicts 0.3 s ahead.
                            21 epochs (early stop), best epoch 16, validation 9.20 m.
                            Test (100 flights): AI 9.30 m vs 48.1 m no predictor, 28.5 m straight line.
                            Put it at ~/ai_predictor.pt on the robot PC.
@@ -21,7 +21,7 @@ improvement_experiments/   attempts to beat the base model (none clearly did)
   C_mixbig_L0.3.pt / C_mixbig_L2.0.pt   mixed noise + bigger model (128 hidden): validation 9.48 m / 27.88 m
 
 extreme_model/             added 20 Dec 2026, trained on Colab (see Robotics_AI_predictor\ai_predictor_extreme\README.txt)
-  ai_predictor_extreme.pt  3 s window, predicts the path 0.1-5 s ahead, trained on normal + extreme + near flights.
+  ai_predictor_extreme.pt  THE MODEL USED IN THE DEMO. 3 s window, predicts the path 0.1-5 s ahead, trained on normal + extreme + near flights.
                            Best epoch 7 of 13. At 0.3 s: normal 8.8 m (Kalman 8.2), extreme 17.7 m (Kalman 47.1),
                            near 11.8 m (Kalman 21.2).
   horizon_table_extreme.md all results
